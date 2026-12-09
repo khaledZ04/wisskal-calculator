@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة السعرات والماكروز | WISSKAL FIT</title>
+<meta name="description" content="احسب سعراتك اليومية والبروتين والكارب والدهون حسب وزنك وطولك وهدفك — مجانًا من WISSKAL FIT">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--card:#151517;--line:#2a2a2e;--txt:#f3f3f3;--mut:#a3a3aa;--red:#e0403a;--p:#e0403a;--c:#e2a013;--f:#25b49a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+header img{width:64px;height:64px;border-radius:14px}
+h1{font-size:26px;margin:0}
+.sub{color:var(--mut);margin:2px 0 0;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0f0f11;color:var(--txt);font:inherit;font-size:16px}
+input:focus,select:focus{outline:2px solid var(--red);border-color:transparent}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:#0f0f11;color:var(--txt);font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--red);border-color:var(--red)}
+.go{width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:var(--red);color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.err{color:#ff8a80;font-size:14px;margin-top:10px;display:none}
+#out{display:none}
+.kcal{text-align:center}
+.kcal .n{font-size:56px;font-weight:700;line-height:1.1}
+.kcal .u{color:var(--mut)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.m{border-radius:16px;padding:14px;text-align:center;border:1px solid var(--line)}
+.m .g{font-size:30px;font-weight:700}
+.m .t{font-size:14px;color:var(--mut)}
+.m.p{border-color:var(--p)}.m.p .g{color:var(--p)}
+.m.c{border-color:var(--c)}.m.c .g{color:var(--c)}
+.m.f{border-color:var(--f)}.m.f .g{color:var(--f)}
+.bar{display:flex;height:12px;border-radius:8px;overflow:hidden;margin-top:16px}
+.bar span{display:block;height:100%}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:14px;font-size:14px;color:var(--mut)}
+.facts b{color:var(--txt)}
+.plan{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.plan a{display:inline-block;padding:12px 18px;border-radius:12px;background:#fff;color:#111;text-decoration:none;font-weight:700}
+.note{font-size:13px;color:var(--mut)}
+ul{padding-inline-start:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="WISSKAL FIT">
+    <div>
+      <h1>حاسبة السعرات والماكروز</h1>
+      <p class="sub">اكتب وزنك وطولك وعمرك، ونعطيك كم تحتاج سعرات وبروتين وكارب ودهون باليوم.</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <label>الجنس</label>
+    <div class="seg" id="sex">
+      <button type="button" data-v="m" class="on">ذكر</button>
+      <button type="button" data-v="f">أنثى</button>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div><label for="w">الوزن (كجم)</label><input id="w" type="number" inputmode="decimal" min="30" max="250" placeholder="مثال: 80"></div>
+      <div><label for="h">الطول (سم)</label><input id="h" type="number" inputmode="decimal" min="120" max="230" placeholder="مثال: 175"></div>
+      <div><label for="a">العمر (سنة)</label><input id="a" type="number" inputmode="numeric" min="14" max="90" placeholder="مثال: 27"></div>
+      <div><label for="act">النشاط</label>
+        <select id="act">
+          <option value="1.2">قليل الحركة (دوام مكتبي، بدون تمرين)</option>
+          <option value="1.375">خفيف (تمرين 1–3 أيام بالأسبوع)</option>
+          <option value="1.55" selected>متوسط (تمرين 3–5 أيام بالأسبوع)</option>
+          <option value="1.725">عالي (تمرين 6–7 أيام بالأسبوع)</option>
+          <option value="1.9">عالي جدًا (رياضة يومية مجهدة أو شغل بدني)</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <label>هدفك</label>
+      <div class="seg" id="goal">
+        <button type="button" data-v="cut">تنشيف / نزول وزن</button>
+        <button type="button" data-v="keep" class="on">ثبات</button>
+        <button type="button" data-v="bulk">زيادة عضل</button>
+      </div>
+    </div>
+    <button class="go" id="go" type="button">احسب</button>
+    <div class="err" id="err">اكتب الوزن والطول والعمر بأرقام صحيحة.</div>
+  </div>
+
+  <div id="out">
+    <div class="card kcal">
+      <div class="u">سعراتك اليومية</div>
+      <div class="n" id="kcal">0</div>
+      <div class="u">سعرة حرارية باليوم</div>
+      <div class="row">
+        <div class="m p"><div class="g" id="pg">0</div><div class="t">بروتين (جم)</div></div>
+        <div class="m c"><div class="g" id="cg">0</div><div class="t">كارب (جم)</div></div>
+        <div class="m f"><div class="g" id="fg">0</div><div class="t">دهون (جم)</div></div>
+      </div>
+      <div class="bar"><span id="pb" style="background:var(--p)"></span><span id="cb" style="background:var(--c)"></span><span id="fb" style="background:var(--f)"></span></div>
+      <div class="facts">
+        <div>الحرق الأساسي (BMR): <b id="bmr"></b></div>
+        <div>حرقك اليومي (TDEE): <b id="tdee"></b></div>
+        <div>مؤشر كتلة الجسم (BMI): <b id="bmi"></b></div>
+        <div>الماء المقترح: <b id="water"></b></div>
+      </div>
+    </div>
+
+    <div class="card plan">
+      <div>
+        <div style="font-weight:700;font-size:18px">الجدول الغذائي الأنسب لك: <span id="planName"></span></div>
+        <div class="note">7 أيام • 35 وجبة بالجرامات • أكل سعودي حقيقي</div>
+      </div>
+      <a id="planLink" href="https://salla.sa/wisskalfit.com" target="_top">شوف الجدول ←</a>
+    </div>
+
+    <div class="card">
+      <b>كيف تستخدم الأرقام؟</b>
+      <ul>
+        <li>وزّع البروتين على 4–5 وجبات (تقريبًا 30–40 جم بالوجبة).</li>
+        <li>خلّ أغلب الكارب قبل وبعد التمرين.</li>
+        <li>وزن نفسك الصبح 3 مرات بالأسبوع، وإذا ما تغيّر وزنك أسبوعين عدّل السعرات 150–200.</li>
+      </ul>
+      <p class="note">الحسبة تقديرية بمعادلة Mifflin-St Jeor، وما تغني عن استشارة الطبيب أو أخصائي التغذية، خصوصًا لو عندك مرض مزمن أو حمل.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var sex='m', goal='keep';
+  function seg(id,set){var b=document.querySelectorAll('#'+id+' button');b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');set(x.dataset.v)}})}
+  seg('sex',function(v){sex=v});
+  seg('goal',function(v){goal=v});
+  var STORE='https://salla.sa/wisskalfit.com/';
+  var PLANS={"1500":"meal-plan-1500-calories/p1931316764","1800":"meal-plan-1800-calories/p1479171660","2000":"meal-plan-2000-calories/p1234727559","2200":"meal-plan-2200-calories/p2081059009","2500":"meal-plan-2500-calories/p1492165653","3000":"meal-plan-3000-calories/p1021319349"};
+  function n(id){return parseFloat(document.getElementById(id).value)}
+  function set(id,v){document.getElementById(id).textContent=v}
+  document.getElementById('go').onclick=function(){
+    var w=n('w'),h=n('h'),a=n('a'),act=parseFloat(document.getElementById('act').value);
+    var err=document.getElementById('err');
+    if(!(w>=30&&w<=250&&h>=120&&h<=230&&a>=14&&a<=90)){err.style.display='block';return}
+    err.style.display='none';
+    var bmr=10*w+6.25*h-5*a+(sex==='m'?5:-161);
+    var tdee=bmr*act;
+    var kcal=goal==='cut'?tdee*0.8:goal==='bulk'?tdee*1.1:tdee;
+    var floor=sex==='m'?1500:1200; if(kcal<floor)kcal=floor;
+    kcal=Math.round(kcal/10)*10;
+    var bmi=w/Math.pow(h/100,2);
+    // protein per kg: use adjusted weight when BMI is high
+    var refW=bmi>30?30*Math.pow(h/100,2):w;
+    var pPerKg=goal==='cut'?2.0:goal==='bulk'?1.8:1.6;
+    var p=Math.round(refW*pPerKg);
+    var f=Math.round(Math.max(kcal*0.25/9,refW*0.7));
+    var c=Math.round((kcal-p*4-f*9)/4); if(c<50)c=50;
+    set('kcal',kcal.toLocaleString('en'));set('pg',p);set('cg',c);set('fg',f);
+    var tot=p*4+c*4+f*9;
+    document.getElementById('pb').style.width=(p*4/tot*100)+'%';
+    document.getElementById('cb').style.width=(c*4/tot*100)+'%';
+    document.getElementById('fb').style.width=(f*9/tot*100)+'%';
+    set('bmr',Math.round(bmr)+' سعرة');set('tdee',Math.round(tdee)+' سعرة');
+    set('bmi',bmi.toFixed(1)+' ('+(bmi<18.5?'نحافة':bmi<25?'طبيعي':bmi<30?'وزن زائد':'سمنة')+')');set('water',(Math.round(w*0.035*10)/10)+' لتر');
+    var keys=[1500,1800,2000,2200,2500,3000],best=keys[0];
+    keys.forEach(function(k){if(Math.abs(k-kcal)<Math.abs(best-kcal))best=k});
+    set('planName',best+' سعرة');
+    document.getElementById('planLink').href=STORE+PLANS[best];
+    var o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth'});
+  };
+})();
+</script>
+</body>
+</html>
