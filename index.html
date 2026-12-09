@@ -46,6 +46,11 @@ input:focus,select:focus{outline:2px solid var(--red);border-color:transparent}
 .plan{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .plan a{display:inline-block;padding:12px 18px;border-radius:12px;background:#fff;color:#111;text-decoration:none;font-weight:700}
 .note{font-size:13px;color:var(--mut)}
+.bundle{border-color:var(--red);background:linear-gradient(135deg,#2a1210,#151517 60%)}
+.bundle .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:20px;padding:3px 12px;margin-bottom:8px}
+.bundle ol{margin:8px 0 4px;padding-inline-start:22px}
+.bundle .price{font-size:22px;font-weight:700}.bundle .price s{color:var(--mut);font-size:16px;font-weight:400;margin-inline-start:6px}
+.bundle a{display:inline-block;margin-top:12px;padding:12px 18px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
 ul{padding-inline-start:20px;margin:6px 0}
 </style>
 </head>
@@ -118,6 +123,16 @@ ul{padding-inline-start:20px;margin:6px 0}
       <a id="planLink" href="https://salla.sa/wisskalfit.com" target="_top">شوف الجدول ←</a>
     </div>
 
+    <div class="card bundle">
+      <span class="tag">وفّر 51 ريال</span>
+      <div style="font-weight:700;font-size:18px">تبي الخطة كاملة؟ <span id="bName"></span></div>
+      <div class="note" id="bWhy"></div>
+      <ol id="bItems"></ol>
+      <div class="note" style="margin-bottom:8px">+ هدايا مع البرنامج: دليل المكملات، كتاب الطبخ، سجل الأوزان</div>
+      <div class="price">99 ر.س<s>150 ر.س</s></div>
+      <a id="bLink" href="https://salla.sa/wisskalfit.com" target="_top">شوف الباقة ←</a>
+    </div>
+
     <div class="card">
       <b>كيف تستخدم الأرقام؟</b>
       <ul>
@@ -136,7 +151,13 @@ ul{padding-inline-start:20px;margin:6px 0}
   seg('sex',function(v){sex=v});
   seg('goal',function(v){goal=v});
   var STORE='https://salla.sa/wisskalfit.com/';
-  var PLANS={"1500":"meal-plan-1500-calories/p1931316764","1800":"meal-plan-1800-calories/p1479171660","2000":"meal-plan-2000-calories/p1234727559","2200":"meal-plan-2200-calories/p2081059009","2500":"meal-plan-2500-calories/p1492165653","3000":"meal-plan-3000-calories/p1021319349"};
+  var PLANS={"1500":"meal-plan-1500-calories/p1931316764","1800":"meal-plan-1800-calories/p1479171660","2000":"meal-plan-2000-calories/p1234727559","2200":"meal-plan-2200-calories/p2081059009","2500":"meal-plan-2500-calories/p1492165653","3000":"meal-plan-3000-calories/p1021319349","3200":"meal-plan-3200-calories/p742676547","3500":"meal-plan-3500-calories/p250745178"};
+  var BUNDLES={
+    cut:{n:'باقة التنشيف',u:'cut-bundle/p199754511',why:'لأن هدفك تنشيف، هذي الباقة تجمع لك التمرين والأكل والخطة:',i:['جدول علوي / سفلي (4 أيام بالأسبوع)','جدول غذائي 1800 سعرة','دليل التنشيف (خريطة 12 أسبوع)']},
+    bulk:{n:'باقة الضخامة',u:'bulk-bundle/p164672797',why:'لأن هدفك زيادة عضل، هذي الباقة تجمع لك التمرين والأكل والتكنيك:',i:['جدول دفع / سحب / أرجل','جدول غذائي 2500 سعرة','دليل التكنيك']},
+    keep:{n:'باقة المبتدئ',u:'starter-bundle/p91210862',why:'بداية مرتبة: تمرين 3 أيام، أكل متوازن، وتكنيك صحيح:',i:['جدول الجسم الكامل (3 أيام بالأسبوع)','جدول غذائي 2000 سعرة','دليل التكنيك']},
+    girls:{n:'باقة البنات',u:'girls-bundle/p1262176067',why:'مصممة للبنات: شد الجسم ونزول الدهون:',i:['برو سبلت — نسخة البنات (5 أيام)','جدول غذائي 1500 سعرة','دليل التنشيف']}
+  };
   function n(id){return parseFloat(document.getElementById(id).value)}
   function set(id,v){document.getElementById(id).textContent=v}
   document.getElementById('go').onclick=function(){
@@ -163,10 +184,14 @@ ul{padding-inline-start:20px;margin:6px 0}
     document.getElementById('fb').style.width=(f*9/tot*100)+'%';
     set('bmr',Math.round(bmr)+' سعرة');set('tdee',Math.round(tdee)+' سعرة');
     set('bmi',bmi.toFixed(1)+' ('+(bmi<18.5?'نحافة':bmi<25?'طبيعي':bmi<30?'وزن زائد':'سمنة')+')');set('water',(Math.round(w*0.035*10)/10)+' لتر');
-    var keys=[1500,1800,2000,2200,2500,3000],best=keys[0];
+    var keys=[1500,1800,2000,2200,2500,3000,3200,3500],best=keys[0];
     keys.forEach(function(k){if(Math.abs(k-kcal)<Math.abs(best-kcal))best=k});
     set('planName',best+' سعرة');
     document.getElementById('planLink').href=STORE+PLANS[best];
+    var B=BUNDLES[sex==='f'&&goal!=='bulk'?'girls':goal];
+    set('bName',B.n);set('bWhy',B.why);
+    document.getElementById('bItems').innerHTML=B.i.map(function(x){return '<li>'+x+'</li>'}).join('');
+    document.getElementById('bLink').href=STORE+B.u;
     var o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth'});
   };
 })();
