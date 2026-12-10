@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://khaledz04.github.io/wisskal-calculator/sitemap.xml
