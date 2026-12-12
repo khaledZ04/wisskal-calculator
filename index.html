@@ -52,6 +52,10 @@ input:focus,select:focus{outline:2px solid var(--red);border-color:transparent}
 .bundle .price{font-size:22px;font-weight:700}.bundle .price s{color:var(--mut);font-size:16px;font-weight:400;margin-inline-start:6px}
 .bundle a{display:inline-block;margin-top:12px;padding:12px 18px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
 ul{padding-inline-start:20px;margin:6px 0}
+.quiz{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-color:rgba(224,64,58,.45)}
+.quiz a{display:inline-block;padding:11px 16px;border-radius:12px;border:1px solid var(--red);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.quiz a:hover{background:var(--red)}
+.plan .more{width:100%}.plan .more a{display:inline;padding:0;background:none;color:#ff7a6e;font-weight:600}
 </style>
 </head>
 <body>
@@ -63,6 +67,11 @@ ul{padding-inline-start:20px;margin:6px 0}
       <p class="sub">اكتب وزنك وطولك وعمرك، ونعطيك كم تحتاج سعرات وبروتين وكارب ودهون باليوم.</p>
     </div>
   </header>
+
+  <div class="card quiz">
+    <div><b>ما تدري وش جدول التمارين اللي يناسبك؟</b><div class="note">5 أسئلة سريعة ونقترح لك البرنامج</div></div>
+    <a href="quiz.html">سوّ الاختبار ←</a>
+  </div>
 
   <div class="card">
     <label>الجنس</label>
@@ -117,6 +126,15 @@ ul{padding-inline-start:20px;margin:6px 0}
 
     <div class="card plan">
       <div>
+        <div style="font-weight:700;font-size:18px">جدول التمارين المقترح: <span id="progName"></span></div>
+        <div class="note" id="progMeta"></div>
+      </div>
+      <a id="progLink" href="https://salla.sa/wisskalfit.com" target="_top">شوف الجدول ←</a>
+      <div class="note more">تبي اقتراح أدق حسب مستواك وكم يوم تتمرن ونادي أو بيت؟ <a href="quiz.html">سوّ اختبار البرنامج المناسب ←</a></div>
+    </div>
+
+    <div class="card plan">
+      <div>
         <div style="font-weight:700;font-size:18px">الجدول الغذائي الأنسب لك: <span id="planName"></span></div>
         <div class="note">7 أيام • 35 وجبة بالجرامات • أكل سعودي حقيقي</div>
       </div>
@@ -150,8 +168,13 @@ ul{padding-inline-start:20px;margin:6px 0}
       <li><a href="articles/beginner-gym-workout-plan.html" style="color:#ff7a6e">أفضل جدول تمارين للمبتدئ</a></li>
       <li><a href="articles/gym-workout-plan-for-women.html" style="color:#ff7a6e">جدول تمارين للبنات في النادي</a></li>
       <li><a href="articles/how-to-gain-weight-and-muscle.html" style="color:#ff7a6e">كيف أزيد وزني وعضلي بطريقة صحية؟</a></li>
+      <li><a href="articles/fat-loss-for-women.html" style="color:#ff7a6e">كيف أنزل دهون كبنت؟</a></li>
+      <li><a href="articles/ramadan-diet-and-workout.html" style="color:#ff7a6e">الأكل والتمرين في رمضان</a></li>
+      <li><a href="articles/creatine-guide.html" style="color:#ff7a6e">الكرياتين: وش يسوي وكم آخذ؟</a></li>
+      <li><a href="articles/home-workout-plan.html" style="color:#ff7a6e">جدول تمارين في البيت بدون أجهزة</a></li>
+      <li><a href="articles/eating-out-on-a-diet.html" style="color:#ff7a6e">كيف تاكل في المطاعم وأنت دايت؟</a></li>
     </ul>
-    <a href="articles/" style="color:#a3a3aa;font-size:14px">كل المقالات</a>
+    <a href="articles/" style="color:#a3a3aa;font-size:14px">كل المقالات</a> • <a href="quiz.html" style="color:#a3a3aa;font-size:14px">اختبار البرنامج المناسب</a>
   </div>
 </div>
 <script>
@@ -163,10 +186,16 @@ ul{padding-inline-start:20px;margin:6px 0}
   var STORE='https://salla.sa/wisskalfit.com/';
   var PLANS={"1500":"meal-plan-1500-calories/p1931316764","1800":"meal-plan-1800-calories/p1479171660","2000":"meal-plan-2000-calories/p1234727559","2200":"meal-plan-2200-calories/p2081059009","2500":"meal-plan-2500-calories/p1492165653","3000":"meal-plan-3000-calories/p1021319349","3200":"meal-plan-3200-calories/p742676547","3500":"meal-plan-3500-calories/p250745178"};
   var BUNDLES={
-    cut:{n:'باقة التنشيف',u:'cut-bundle/p199754511',why:'لأن هدفك تنشيف، هذي الباقة تجمع لك التمرين والأكل والخطة:',i:['جدول علوي / سفلي (4 أيام بالأسبوع)','جدول غذائي 1800 سعرة','دليل التنشيف (خريطة 12 أسبوع)']},
-    bulk:{n:'باقة الضخامة',u:'bulk-bundle/p164672797',why:'لأن هدفك زيادة عضل، هذي الباقة تجمع لك التمرين والأكل والتكنيك:',i:['جدول دفع / سحب / أرجل','جدول غذائي 2500 سعرة','دليل التكنيك']},
-    keep:{n:'باقة المبتدئ',u:'starter-bundle/p91210862',why:'بداية مرتبة: تمرين 3 أيام، أكل متوازن، وتكنيك صحيح:',i:['جدول الجسم الكامل (3 أيام بالأسبوع)','جدول غذائي 2000 سعرة','دليل التكنيك']},
-    girls:{n:'باقة البنات',u:'girls-bundle/p1262176067',why:'مصممة للبنات: شد الجسم ونزول الدهون:',i:['برو سبلت — نسخة البنات (5 أيام)','جدول غذائي 1500 سعرة','دليل التنشيف']}
+    cut:{p:'ul',n:'باقة التنشيف',u:'cut-bundle/p199754511',why:'لأن هدفك تنشيف، هذي الباقة تجمع لك التمرين والأكل والخطة:',i:['جدول علوي / سفلي (4 أيام بالأسبوع)','جدول غذائي 1800 سعرة','دليل التنشيف (خريطة 12 أسبوع)']},
+    bulk:{p:'ppl',n:'باقة الضخامة',u:'bulk-bundle/p164672797',why:'لأن هدفك زيادة عضل، هذي الباقة تجمع لك التمرين والأكل والتكنيك:',i:['جدول دفع / سحب / أرجل','جدول غذائي 2500 سعرة','دليل التكنيك']},
+    keep:{p:'fb',n:'باقة المبتدئ',u:'starter-bundle/p91210862',why:'بداية مرتبة: تمرين 3 أيام، أكل متوازن، وتكنيك صحيح:',i:['جدول الجسم الكامل (3 أيام بالأسبوع)','جدول غذائي 2000 سعرة','دليل التكنيك']},
+    girls:{p:'brog',n:'باقة البنات',u:'girls-bundle/p1262176067',why:'مصممة للبنات: شد الجسم ونزول الدهون:',i:['برو سبلت — نسخة البنات (5 أيام)','جدول غذائي 1500 سعرة','دليل التنشيف']}
+  };
+  var PROGS={
+    ul:{n:'علوي / سفلي',m:'4 أيام بالأسبوع • كل عضلة مرتين',u:'upper-lower-split-workout-plan/p6014326'},
+    ppl:{n:'دفع / سحب / أرجل',m:'6 أيام بالأسبوع • حجم عالي للضخامة',u:'push-pull-legs-workout-plan/p578450482'},
+    fb:{n:'الجسم الكامل',m:'3 أيام بالأسبوع • الأنسب للمبتدئ',u:'full-body-beginner-workout-plan/p360473486'},
+    brog:{n:'برو سبلت نسخة البنات',m:'5 أيام بالأسبوع • المؤخرة مرتين بالأسبوع',u:'bro-split-girls-workout-plan/p1861999640'}
   };
   function n(id){return parseFloat(document.getElementById(id).value)}
   function set(id,v){document.getElementById(id).textContent=v}
@@ -202,6 +231,9 @@ ul{padding-inline-start:20px;margin:6px 0}
     set('bName',B.n);set('bWhy',B.why);
     document.getElementById('bItems').innerHTML=B.i.map(function(x){return '<li>'+x+'</li>'}).join('');
     document.getElementById('bLink').href=STORE+B.u;
+    var PG=PROGS[B.p];
+    set('progName',PG.n);set('progMeta',PG.m);
+    document.getElementById('progLink').href=STORE+PG.u;
     var o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth'});
   };
 })();

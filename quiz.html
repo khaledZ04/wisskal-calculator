@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وش البرنامج اللي يناسبك؟ اختبار 5 أسئلة | WISSKAL FIT</title>
+<meta name="description" content="جاوب على 5 أسئلة سريعة (هدفك، مستواك، نادي أو بيت، كم يوم) ونقترح لك جدول التمارين والجدول الغذائي المناسبين لك من WISSKAL FIT.">
+<link rel="canonical" href="https://khaledz04.github.io/wisskal-calculator/quiz.html">
+<meta property="og:type" content="website"><meta property="og:title" content="وش البرنامج اللي يناسبك؟"><meta property="og:description" content="5 أسئلة سريعة ونقترح لك جدول التمارين والأكل المناسب."><meta property="og:url" content="https://khaledz04.github.io/wisskal-calculator/quiz.html"><meta property="og:image" content="https://khaledz04.github.io/wisskal-calculator/logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"وش البرنامج اللي يناسبك؟","description":"اختبار 5 أسئلة يقترح لك جدول التمارين والجدول الغذائي المناسبين.","inLanguage":"ar","url":"https://khaledz04.github.io/wisskal-calculator/quiz.html","publisher":{"@type":"Organization","name":"WISSKAL FIT","logo":{"@type":"ImageObject","url":"https://khaledz04.github.io/wisskal-calculator/logo.png"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WISSKAL FIT","item":"https://khaledz04.github.io/wisskal-calculator/"},{"@type":"ListItem","position":2,"name":"وش البرنامج اللي يناسبك؟","item":"https://khaledz04.github.io/wisskal-calculator/quiz.html"}]}}</script>
+<style>
+:root{--bg:#0b0b0c;--card:#151517;--line:#2a2a2e;--txt:#f3f3f3;--mut:#a3a3aa;--red:#e0403a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+header img{width:64px;height:64px;border-radius:14px}
+h1{font-size:26px;margin:0}
+.sub{color:var(--mut);margin:2px 0 0;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--mut);font-size:14px}
+.prog .track{flex:1;height:8px;border-radius:8px;background:#0f0f11;border:1px solid var(--line);overflow:hidden}
+.prog .fill{height:100%;background:var(--red);width:0;transition:width .25s}
+.q{font-size:21px;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts button{width:100%;padding:16px 14px;border-radius:14px;border:1px solid var(--line);background:#0f0f11;color:var(--txt);font:inherit;font-size:17px;font-weight:600;cursor:pointer;text-align:center}
+.opts button small{display:block;color:var(--mut);font-weight:400;font-size:13px;margin-top:2px}
+.opts button:hover,.opts button:focus-visible{border-color:var(--red);outline:none}
+.opts button.on{background:var(--red);border-color:var(--red)}
+.opts button.on small{color:#fff}
+.back{margin-top:14px;background:none;border:0;color:var(--mut);font:inherit;font-size:14px;cursor:pointer;padding:4px 0}
+.back[hidden]{display:none}
+#res{display:none}
+.rk{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.plan{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.plan .t{font-weight:700;font-size:19px}
+.plan a{display:inline-block;padding:12px 18px;border-radius:12px;background:#fff;color:#111;text-decoration:none;font-weight:700}
+.note{font-size:13px;color:var(--mut)}
+.why{font-size:15px;color:var(--txt);margin:8px 0 0}
+.alt{margin-top:10px;font-size:14px;color:var(--mut)}
+.alt a,.extra a{color:#ff7a6e}
+.main{border-color:var(--red)}
+.bundle{border-color:var(--red);background:linear-gradient(135deg,#2a1210,#151517 60%)}
+.bundle .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:20px;padding:3px 12px;margin-bottom:8px}
+.bundle ol{margin:8px 0 4px;padding-inline-start:22px}
+.bundle .price{font-size:22px;font-weight:700}.bundle .price s{color:var(--mut);font-size:16px;font-weight:400;margin-inline-start:6px}
+.bundle a{display:inline-block;margin-top:12px;padding:12px 18px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
+.calc{display:block;text-align:center;padding:14px;border-radius:14px;background:var(--red);color:#fff;text-decoration:none;font-size:18px;font-weight:700}
+.again{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0f0f11;color:var(--txt);font:inherit;font-weight:600;cursor:pointer}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sum span{background:rgba(224,64,58,.15);color:#ff7a6e;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
+ul{padding-inline-start:20px;margin:6px 0}
+.links a{color:#ff7a6e}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="./"><img src="logo.png" alt="WISSKAL FIT"></a>
+    <div>
+      <h1>وش البرنامج اللي يناسبك؟</h1>
+      <p class="sub">5 أسئلة سريعة، ونقترح لك جدول التمارين والأكل اللي يناسب هدفك ووقتك.</p>
+    </div>
+  </header>
+
+  <div class="card" id="quiz">
+    <div class="prog"><span id="step">السؤال 1 من 5</span><div class="track"><div class="fill" id="fill"></div></div></div>
+    <p class="q" id="qt"></p>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back" type="button" hidden>→ السؤال السابق</button>
+  </div>
+
+  <div id="res">
+    <div class="card">
+      <div style="font-weight:700;font-size:18px">هذا البرنامج المناسب لك</div>
+      <div class="sum" id="sum"></div>
+    </div>
+
+    <div class="card main">
+      <div class="rk">جدول التمارين</div>
+      <div class="plan">
+        <div><div class="t" id="pName"></div><div class="note" id="pMeta"></div></div>
+        <a id="pLink" href="https://salla.sa/wisskalfit.com" target="_top">شوف الجدول ←</a>
+      </div>
+      <p class="why" id="pWhy"></p>
+      <div class="alt" id="pAlt"></div>
+    </div>
+
+    <div class="card">
+      <div class="rk">الجدول الغذائي</div>
+      <div class="plan">
+        <div><div class="t" id="mName"></div><div class="note">7 أيام • 35 وجبة بالجرامات • أكل سعودي حقيقي</div></div>
+        <a id="mLink" href="https://salla.sa/wisskalfit.com" target="_top">شوف الجدول ←</a>
+      </div>
+      <p class="why" id="mWhy"></p>
+    </div>
+
+    <div class="card bundle" id="bCard">
+      <span class="tag">وفّر 51 ريال</span>
+      <div style="font-weight:700;font-size:18px">تبي الخطة كاملة؟ <span id="bName"></span></div>
+      <div class="note" id="bWhy"></div>
+      <ol id="bItems"></ol>
+      <div class="note" style="margin-bottom:8px">+ هدايا مع البرنامج: دليل المكملات، كتاب الطبخ، سجل الأوزان</div>
+      <div class="price">99 ر.س<s>150 ر.س</s></div>
+      <a id="bLink" href="https://salla.sa/wisskalfit.com" target="_top">شوف الباقة ←</a>
+    </div>
+
+    <div class="card extra" id="gCard">
+      <div class="rk">يفيدك كمان</div>
+      <ul id="gList"></ul>
+    </div>
+
+    <div class="card">
+      <a class="calc" href="./">احسب سعراتك بالضبط ←</a>
+      <p class="note" style="margin:10px 0 0">الجدول الغذائي فوق اقتراح مبدئي حسب هدفك. الحاسبة تعطيك رقمك بالضبط من وزنك وطولك وعمرك وتختار لك الجدول الأقرب.</p>
+      <button class="again" id="again" type="button">أعد الاختبار</button>
+    </div>
+  </div>
+
+  <div class="card links"><b>مقالات تفيدك</b>
+    <ul>
+      <li><a href="articles/beginner-gym-workout-plan.html">أفضل جدول تمارين للمبتدئ</a></li>
+      <li><a href="articles/gym-workout-plan-for-women.html">جدول تمارين للبنات في النادي</a></li>
+      <li><a href="articles/home-workout-plan.html">جدول تمارين في البيت بدون أجهزة</a></li>
+    </ul>
+    <a href="articles/" style="color:#a3a3aa;font-size:14px">كل المقالات</a>
+  </div>
+</div>
+<script>
+(function(){
+  var STORE='https://salla.sa/wisskalfit.com/';
+  var PR={
+    fb:{n:'جدول الجسم الكامل',m:'3 أيام بالأسبوع • كل عضلة 3 مرات • فيديو لكل تمرين',u:'full-body-beginner-workout-plan/p360473486'},
+    fbg:{n:'جدول الجسم الكامل للبنات',m:'3 أيام بالأسبوع • تركيز على المؤخرة والأرجل',u:'full-body-girls-workout-plan/p1704481240'},
+    ul:{n:'جدول علوي / سفلي',m:'4 أيام بالأسبوع • كل عضلة مرتين',u:'upper-lower-split-workout-plan/p6014326'},
+    ppl:{n:'جدول دفع / سحب / أرجل',m:'6 أيام بالأسبوع • حجم عالي للضخامة',u:'push-pull-legs-workout-plan/p578450482'},
+    arnold:{n:'جدول أرنولد',m:'6 أيام بالأسبوع • حجم عالي للمتقدم',u:'arnold-split-workout-plan/p1114321747'},
+    bro1:{n:'برو سبلت: المرحلة الأولى',m:'5 أيام بالأسبوع • 6 أسابيع تأسيس',u:'bro-split-phase-1-workout-plan/p1516677089'},
+    bro2:{n:'برو سبلت: المرحلة الثانية',m:'5 أيام بالأسبوع • حجم أعلى للضخامة',u:'bro-split-phase-2-workout-plan/p1597137294'},
+    bro3:{n:'برو سبلت: المرحلة الثالثة',m:'5 أيام بالأسبوع • شدة للمتقدمين',u:'bro-split-phase-3-workout-plan/p901666353'},
+    pack:{n:'باقة برو سبلت الكاملة (3 مراحل)',m:'18 أسبوع • 5 أيام بالأسبوع',u:'bro-split-complete-bundle/p1799585869'},
+    brog:{n:'برو سبلت نسخة البنات',m:'5 أيام بالأسبوع • المؤخرة مرتين بالأسبوع',u:'bro-split-girls-workout-plan/p1861999640'},
+    home:{n:'جدول تمارين البيت',m:'4 أيام بالأسبوع • 30–40 دقيقة • 3 مستويات لكل تمرين',u:'home-workout-plan/p1079894964'}
+  };
+  var PLANS={"1500":"meal-plan-1500-calories/p1931316764","1800":"meal-plan-1800-calories/p1479171660","2000":"meal-plan-2000-calories/p1234727559","2200":"meal-plan-2200-calories/p2081059009","2500":"meal-plan-2500-calories/p1492165653","3000":"meal-plan-3000-calories/p1021319349"};
+  var BUNDLES={
+    cut:{n:'باقة التنشيف',u:'cut-bundle/p199754511',p:'ul',why:'نفس جدولك + الأكل + خطة التنشيف في باقة وحدة:',i:['جدول علوي / سفلي (4 أيام بالأسبوع)','جدول غذائي 1800 سعرة','دليل التنشيف (خريطة 12 أسبوع)']},
+    bulk:{n:'باقة الضخامة',u:'bulk-bundle/p164672797',p:'ppl',why:'نفس جدولك + أكل الضخامة + التكنيك في باقة وحدة:',i:['جدول دفع / سحب / أرجل','جدول غذائي 2500 سعرة','دليل التكنيك']},
+    starter:{n:'باقة المبتدئ',u:'starter-bundle/p91210862',p:'fb',why:'بداية مرتبة: نفس جدولك + أكل متوازن + تكنيك صحيح:',i:['جدول الجسم الكامل (3 أيام بالأسبوع)','جدول غذائي 2000 سعرة','دليل التكنيك']},
+    girls:{n:'باقة البنات',u:'girls-bundle/p1262176067',p:'brog',why:'نفس جدولك + أكل التنشيف + دليل التنشيف في باقة وحدة:',i:['برو سبلت — نسخة البنات (5 أيام)','جدول غذائي 1500 سعرة','دليل التنشيف']}
+  };
+  var GUIDES={
+    cut:{n:'دليل التنشيف',d:'خريطة 12 أسبوع لنزول الدهون',u:'cut-guide-fat-loss/p1304889560'},
+    tech:{n:'دليل التكنيك',d:'كل حركة صح مع فيديو',u:'exercise-technique-guide/p442190717'},
+    girls:{n:'دليل البنات للتمرين والأكل',d:'الدورة والبروتين وخطة 4 أسابيع',u:'girls-guide/p1139360231'},
+    ram:{n:'دليل رمضان للتمرين والأكل',d:'متى تتمرن وكيف توزع الفطور والسحور',u:'ramadan-fitness-guide/p549143126'}
+  };
+  var Q=[
+    {k:'g',t:'أنت…',two:1,o:[['m','شاب'],['f','بنت']]},
+    {k:'goal',t:'وش هدفك؟',o:[['cut','تنشيف','نزول دهون ووزن'],['bulk','ضخامة','زيادة عضل ووزن'],['fit','لياقة وشد','جسم مشدود وصحة']]},
+    {k:'lvl',t:'وش مستواك في التمرين؟',o:[['beg','مبتدئ','أقل من 6 شهور أو راجع بعد انقطاع'],['mid','متوسط','من 6 شهور لسنتين بانتظام'],['adv','متقدم','أكثر من سنتين وتعرف التكنيك']]},
+    {k:'place',t:'وين بتتمرن؟',two:1,o:[['gym','النادي'],['home','البيت']]},
+    {k:'days',t:'كم يوم تقدر تتمرن بالأسبوع؟',o:[['3','3 أيام'],['4','4 أيام'],['6','5–6 أيام']]}
+  ];
+  // female wording
+  var QF={g:'أنتِ…',goal:'وش هدفك؟',lvl:'وش مستواك في التمرين؟',place:'وين بتتمرنين؟',days:'كم يوم تقدرين تتمرنين بالأسبوع؟'};
+  var A={},i=0;
+  var $=function(id){return document.getElementById(id)};
+
+  // ---- mapping ----
+  function pickProgram(s){
+    var d=+s.days, f=s.g==='f';
+    if(s.place==='home'){
+      return {p:'home',why:f?'تمرين البيت 4 أيام، وكل تمرين له 3 مستويات (وزن الجسم، مطاط، دمبلات) فتبدين من مستواك، وفيه صفحة خاصة للبنات بتركيز على المؤخرة.':'تمرين البيت 4 أيام، وكل تمرين له 3 مستويات (وزن الجسم، مطاط، دمبلات) فتبدأ من مستواك وتتطور بدون أوزان ثقيلة.',
+        tip:d===3?(f?'عندك 3 أيام؟ سوي الأيام الثلاثة الأولى وأضيفي يوم اللياقة متى ما قدرتي.':'عندك 3 أيام؟ سوّ الأيام الثلاثة الأولى وأضف يوم اللياقة متى ما قدرت.'):d===6?(f?'باقي الأيام خليها مشي أو كارديو خفيف.':'باقي الأيام خلها مشي أو كارديو خفيف.'):''};
+    }
+    if(f){
+      if(s.lvl==='beg'||d===3) return {p:'fbg',why:s.lvl==='beg'?'أفضل بداية للبنت: جسم كامل 3 أيام، كل عضلة تتمرن أكثر من مرة بالأسبوع، مع تركيز على المؤخرة والأرجل.':'3 أيام بالأسبوع تكفي لنتيجة ممتازة لو كل عضلة تتمرن أكثر من مرة، وهذا اللي يسويه جدول الجسم الكامل.',
+        tip:s.lvl==='beg'&&d>3?'بما إنك توك بادية، ابدي بـ 3 أيام وخلي الباقي مشي، وبعد 3 شهور انتقلي لبرو سبلت البنات.':''};
+      if(d===4) return {p:'ul',why:'4 أيام علوي / سفلي يمرّن كل عضلة مرتين بالأسبوع، ويناسب البنت المتوسطة والمتقدمة.',alt:'brog',altWhy:'ولو تقدرين تزيدين يوم وتبين تركيز أكبر على المؤخرة:'};
+      return {p:'brog',why:'5 أيام، كل يوم له هدف، والمؤخرة تتمرن مرتين بالأسبوع. مناسب لو عندك وقت وتبين شد وتفاصيل أكثر.'};
+    }
+    if(s.lvl==='beg'){
+      if(d<=4) return {p:'fb',why:'أفضل بداية للمبتدئ حسب الأبحاث: جسم كامل 3 أيام، وكل عضلة تتمرن 3 مرات بالأسبوع.',tip:d===4?'اليوم الرابع خله مشي أو كارديو خفيف، وبعد 3 إلى 6 شهور انتقل لعلوي / سفلي.':''};
+      return {p:'bro1',why:'المرحلة الأولى من برو سبلت مصممة للمبتدئ اللي يبي يروح النادي 5 أيام: 6 أسابيع تتعلم فيها الحركات صح.',alt:'pack',altWhy:'تبي الخطة كاملة 18 أسبوع (تأسيس ثم حجم ثم شدة)؟'};
+    }
+    if(d===3) return {p:'fb',why:'3 أيام؟ الجسم الكامل يخليك تمرّن كل عضلة 3 مرات بالأسبوع، وهذا أفضل من تقسيم عضلة كل يوم.',tip:s.lvl==='adv'?'بما إنك متقدم، ارفع الأوزان وزيد مجموعة في التمارين الأساسية.':''};
+    if(d===4) return {p:'ul',why:'4 أيام علوي / سفلي: كل عضلة مرتين بالأسبوع وحجم تمرين ممتاز للقوة والضخامة.'};
+    if(s.lvl==='mid') return s.goal==='bulk'
+      ? {p:'ppl',why:'6 أيام دفع / سحب / أرجل: كل عضلة مرتين بالأسبوع بحجم عالي، أفضل خيار للضخامة لو عندك الوقت.',alt:'bro2',altWhy:'تفضّل 5 أيام عضلة كل يوم؟'}
+      : {p:'bro2',why:'5 أيام بحجم تمرين أعلى، مناسب للمتوسط اللي يبي يحافظ على عضله أو يشد جسمه.',alt:'ppl',altWhy:'تقدر تتمرن 6 أيام؟'};
+    return s.goal==='bulk'
+      ? {p:'arnold',why:'جدول أرنولد للمتقدم: صدر وظهر، أكتاف وذراعين، أرجل، مرتين بالأسبوع بحجم عالي للضخامة.',alt:'bro3',altWhy:'تفضّل 5 أيام بأوزان أثقل وتقنيات شدة؟'}
+      : {p:'ppl',why:'6 أيام دفع / سحب / أرجل: كل عضلة مرتين، يحافظ على عضلك وقوتك وأنت تنشّف أو تشد.',alt:'bro3',altWhy:'تفضّل 5 أيام بتقنيات شدة تكسر الثبات؟'};
+  }
+  function pickMeal(s){
+    var t={m:{cut:1800,fit:2000,bulk:2500},f:{cut:1500,fit:1800,bulk:2000}};
+    return t[s.g][s.goal];
+  }
+  function pickBundle(s,p){
+    if(p==='ul'&&s.goal==='cut'&&s.g==='m') return 'cut';
+    if(p==='ppl'&&s.goal==='bulk') return 'bulk';
+    if(p==='fb'&&s.lvl==='beg') return 'starter';
+    if(p==='brog'&&s.goal!=='bulk') return 'girls';
+    return null;
+  }
+  function pickGuides(s,b){
+    var g=[];
+    var inB=function(k){return (b==='cut'||b==='girls')&&k==='cut'||(b==='bulk'||b==='starter')&&k==='tech'};
+    if(s.goal==='cut'&&!inB('cut')) g.push('cut');
+    if(s.g==='f') g.push('girls');
+    if(s.place==='gym'&&(s.lvl==='beg'||s.goal==='bulk')&&!inB('tech')) g.push('tech');
+    var now=new Date(); if(now>=new Date('2027-01-10')&&now<=new Date('2027-03-12')) g.push('ram');
+    return g;
+  }
+  window.wfPick=function(s){var r=pickProgram(s);var b=pickBundle(s,r.p);return {program:r.p,alt:r.alt||null,meal:pickMeal(s),bundle:b,guides:pickGuides(s,b)}};
+
+  // ---- UI ----
+  function render(){
+    var q=Q[i], f=A.g==='f';
+    $('step').textContent='السؤال '+(i+1)+' من '+Q.length;
+    $('fill').style.width=(i/Q.length*100)+'%';
+    $('qt').textContent=f?QF[q.k]:q.t;
+    var o=$('opts'); o.className='opts'+(q.two?' two':'');
+    o.innerHTML=q.o.map(function(x){return '<button type="button" data-v="'+x[0]+'"'+(A[q.k]===x[0]?' class="on"':'')+'>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</button>'}).join('');
+    o.querySelectorAll('button').forEach(function(b){b.onclick=function(){A[q.k]=b.dataset.v;if(i<Q.length-1){i++;render()}else result()}});
+    $('back').hidden=i===0;
+  }
+  $('back').onclick=function(){if(i>0){i--;render()}};
+  $('again').onclick=function(){A={};i=0;$('res').style.display='none';$('quiz').style.display='block';render();window.scrollTo({top:0,behavior:'smooth'})};
+  function lbl(k){var q=Q.filter(function(x){return x.k===k})[0];return q.o.filter(function(x){return x[0]===A[k]})[0][1]}
+  function result(){
+    var f=A.g==='f', r=pickProgram(A), P=PR[r.p];
+    $('fill').style.width='100%';
+    $('sum').innerHTML=['g','goal','lvl','place','days'].map(function(k){return '<span>'+lbl(k)+'</span>'}).join('');
+    $('pName').textContent=P.n; $('pMeta').textContent=P.m; $('pLink').href=STORE+P.u;
+    $('pWhy').textContent=r.why+(r.tip?' '+r.tip:'');
+    var alt=$('pAlt');
+    if(r.alt){alt.innerHTML=(r.altWhy||'بديل يناسبك:')+' <a target="_top" href="'+STORE+PR[r.alt].u+'">'+PR[r.alt].n+'</a>';alt.style.display='block'}else{alt.innerHTML='';alt.style.display='none'}
+    var kc=pickMeal(A);
+    $('mName').textContent='جدول غذائي '+kc+' سعرة'; $('mLink').href=STORE+PLANS[kc];
+    $('mWhy').textContent=(A.goal==='cut'?'نقطة بداية مناسبة للتنشيف':A.goal==='bulk'?'نقطة بداية مناسبة للضخامة':'نقطة بداية متوازنة للياقة والشد')+(f?' عند أغلب البنات. ':' عند أغلب الشباب. ')+(f?'احسبي سعراتك بالحاسبة عشان تتأكدين من الرقم.':'احسب سعراتك بالحاسبة عشان تتأكد من الرقم.');
+    var bk=pickBundle(A,r.p), bc=$('bCard');
+    if(bk){var B=BUNDLES[bk];$('bName').textContent=B.n;$('bWhy').textContent=B.why;$('bItems').innerHTML=B.i.map(function(x){return '<li>'+x+'</li>'}).join('');$('bLink').href=STORE+B.u;bc.style.display='block'}else bc.style.display='none';
+    var gs=pickGuides(A,bk), gc=$('gCard');
+    if(gs.length){$('gList').innerHTML=gs.map(function(k){var G=GUIDES[k];return '<li><a target="_top" href="'+STORE+G.u+'">'+G.n+'</a> <span class="note">'+G.d+'</span></li>'}).join('');gc.style.display='block'}else gc.style.display='none';
+    $('quiz').style.display='none'; $('res').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  render();
+})();
+</script>
+</body>
+</html>
